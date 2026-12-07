@@ -1,41 +1,63 @@
 # A Locução
 
-Site estático da produtora A Locução, publicado pelo GitHub Pages em https://alocucao.com.br.
+Site institucional e páginas de conversão da A Locução, publicado no GitHub Pages em [alocucao.com.br](https://alocucao.com.br/).
 
-## Manutenção
+## Estrutura
 
-- `data/new-voices.json`: perfis, características, e-mails profissionais e caminhos separados de demonstração Off e Produção Completa.
-- `data/site-pages.json`: conteúdo editorial e rotas anteriores preservadas após a migração.
-- `data/legal-pages.json`: documentos jurídicos personalizados; revisão por advogado não é presumida.
-- `scripts/build-nova.py`: gerador único das páginas e sitemap.
-- `assets/nova.css` e `assets/nova.js`: identidade visual, navegação, filtros e reprodução de áudio.
-- `assets/demos/`: áudios fornecidos para o novo catálogo, hospedados neste domínio.
-- `assets/privacy.js` e `assets/tracking.js`: consentimento e medição de cliques pelo WhatsApp.
+- `data/regions.json`: base de dados regional para geração de páginas de SEO local.
+- `templates/region-template.html`: template HTML base para páginas estáticas de SEO regional.
+- `scripts/generate-seo-pages.js`: script gerador de páginas regionais e atualizador do `sitemap.xml`.
+- `index.html`: página inicial.
+- `locucao-off/`: landing page de locução off.
+- `spot-comercial/`: landing page de produção de spot comercial.
+- `calculadora/`: estimador público de palavras, duração e blocos de até 40 segundos.
+- `sobre/`: apresentação e contato.
+- `politica-de-privacidade/` e `termos-de-uso/`: páginas de confiança e conformidade.
+- `assets/`: scripts compartilhados e estilos das páginas institucionais.
+- `robots.txt`, `sitemap.xml` e `404.html`: suporte técnico de SEO e navegação.
+- `.github/workflows/indexnow.yml`: avisa Bing e mecanismos participantes do IndexNow quando URLs públicas são alteradas.
 
-Execute `npm run build` e `npm test`. O build usa apenas a biblioteca padrão do Python. Os testes dinâmicos usam Node.js.
+Os arquivos `locucao_off.html` e `spot_comercial.html` são mantidos temporariamente para compatibilidade com links antigos. As URLs preferenciais estão definidas nas tags canônicas e no sitemap.
 
-Não execute os geradores antigos isoladamente: eles pertencem ao modelo comercial anterior. As automações antigas de importação do fornecedor e publicação de artigos foram retiradas do agendamento para evitar a reintrodução de regras antigas. O conteúdo editorial existente foi mantido; novas publicações devem entrar em `data/site-pages.json` e passar pelo gerador atual.
+## Medição
 
-## Especificação comercial vigente em 26/10/2026
+O site usa a tag do Google Ads `AW-18420702149` e dispara a conversão existente em cliques para o WhatsApp. O Consent Mode mantém armazenamento publicitário e analítico negado por padrão até a escolha do visitante.
 
-Locução Off R$ 12,00 e Produção Completa R$ 25,00 por peça comercial de até 40 segundos. Narrativas longas e projetos especiais sob orçamento. Atendimento de segunda a sexta, 08h–18h, e sábado, 08h–12h, horário de Brasília. Contratação pelo WhatsApp +55 27 99652-9832. Não divulgar outros idiomas.
+Antes de alterar IDs, rótulos de conversão ou URLs de campanha, valide a configuração da conta do Google Ads.
 
-## Limitações da hospedagem
+## Geração Dinâmica de Páginas de SEO Local
 
-GitHub Pages não oferece configuração nativa de redirecionamentos HTTP 301 por rota. As rotas equivalentes mantidas como compatibilidade servem conteúdo e indicam a URL principal com canonical e noindex. Não há redirecionamento HTML. Um 301 real exige uma camada de servidor/proxy compatível e deve ser tratado separadamente, sem mudança de DNS automática.
+O projeto possui um sistema automatizado para gerar landing pages regionais (`/produtora-de-audio-[slug]/`) e atualizar o `sitemap.xml`.
 
-Relatório da migração em `reports/reformulacao-2026-10-26/RELATORIO.md`.
+### Como adicionar novos estados ou cidades:
+1. Abra o arquivo `data/regions.json`.
+2. Adicione um novo objeto ao array com a seguinte estrutura:
+```json
+{
+  "stateName": "Nome do Estado ou Cidade",
+  "stateAbbr": "UF",
+  "slug": "nome-do-estado",
+  "nicheEmphasis": "ênfase nos nichos de mercado da região",
+  "pageTitle": "Título SEO para a tag <title>",
+  "metaDescription": "Descrição única para meta description (evitando doorway pages)",
+  "eyebrow": "Sua Produtora de Áudio em [Nome]",
+  "h1Title": "Produtora de Áudio e Estúdio de Locução em [Nome]",
+  "heroParagraph": "Descrição persuasiva sobre atendimento e locução para a região.",
+  "regionalFocus": "Pontos fortes e setores atendidos no estado.",
+  "cities": ["Cidade 1", "Cidade 2", "Cidade 3"]
+}
+```
+3. Execute o comando de build no terminal:
+```bash
+npm run build
+```
+4. As novas páginas serão geradas na raiz do projeto (ex: `produtora-de-audio-nome-do-estado/index.html`) e adicionadas ao `sitemap.xml`.
 
-### Últimos trabalhos dos perfis
+## Indexação no Bing
 
-`data/latest-works.json` organiza os projetos por `voice` (slug existente), cliente/título, data real do trabalho e formato. O gerador mantém as demonstrações fixas e acrescenta a seção `#ultimos-trabalhos` somente nos perfis com projetos disponíveis, ordenados por data decrescente. Os players usam MP3 locais em `assets/trabalhos/`, sem autoplay e com carregamento sob demanda.
+O arquivo de chave IndexNow fica na raiz pública. A automação envia somente URLs afetadas por cada publicação; não remova a chave nem altere o domínio no workflow sem gerar e publicar uma nova chave.
 
-A pasta autorizada de importação tem ID `1gX1hUIiTJEbvXC5GAJjIKU3JrFCtBqLY`. Organize como `Locutor / Tipo e cliente — data / áudios`. Os IDs, nomes, datas de modificação e hashes de origem ficam no JSON para evitar duplicações; nenhum link do Drive é incluído nas páginas. Datas e clientes devem vir da identificação fornecida, sem inferir a data do trabalho pelo upload. Arquivos sem identificação segura ficam pendentes. A atualização é executada pela tarefa semanal vinculada à conversa; o site não consulta o Drive no navegador.
 
-### Avaliações recebidas pelo atendimento
+## Integração do Painel de Gravação
 
-O recebimento automático foi cancelado e os formulários foram removidos. `data/customer-reviews.json` contém apenas depoimentos cuja publicação foi autorizada pelo proprietário. Antes de incluir outros, obter do cliente autorização para publicar nome, comentário e imagem. Não incluir telefone, e-mail, identificadores de pedidos, capturas privadas ou avaliações ainda não aprovadas nesse arquivo público. Manter a nota original, inclusive quando negativa. `scripts/manual_reviews.py` valida os registros e o gerador calcula a mesma média/contagem nos cards e nos perfis. As imagens autorizadas ficam em `assets/reviews/`. O campo `published_on` indica a publicação no site, e não presume a data em que o cliente avaliou.
-
-Após editar, executar `npm run build && npm test` e publicar os arquivos gerados. O TOP de mais pedidos é independente das avaliações. O Supabase está pausado e nenhum formulário ou consulta à API é carregado nas páginas públicas.
-
-Depoimentos podem incluir `links`, uma lista opcional de objetos com `label` e `url` HTTPS, quando autorizados pelo cliente. O gerador publica os links junto ao comentário, abrindo em outra aba.
+A última etapa de `npm run build`, `scripts/integrate-recording-panel.py`, aplica a política atual de dois canais: WhatsApp e painel. Edite essa etapa para alterar os links oficiais, horários, preços, bloco de benefícios ou iframe. Não execute os geradores antigos isoladamente para publicar. A captura real está em `assets/images/painel-real-*.webp`; a moldura é CSS, sem tela fictícia. Relatório em `reports/integracao-painel-2026-10-22.md`.
