@@ -1,7 +1,7 @@
 {
   "name": "A Locução",
   "short_name": "A Locução",
-  "description": "Locução profissional com atendimento pelo WhatsApp.",
+  "description": "Locução profissional com pedidos pelo Painel 24h e WhatsApp em horário comercial.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

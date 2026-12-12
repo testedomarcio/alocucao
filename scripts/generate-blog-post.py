@@ -80,9 +80,9 @@ def build_article_html(topic, today_str):
             mid_box = f'''
         <div class="conversion-box">
           <h2>Precisa de uma locução profissional para sua empresa?</h2>
-          <p>A Locução oferece gravação rápida de offs comerciais e spots produzidos em poucas horas.</p>
+          <p>Pelo Painel 24h, a meta de entrega com Voz IA é em até 5 minutos no formato Off e em até 10 minutos na Produção com trilha e mixagem.</p>
           <div class="conversion-actions">
-            <a class="btn btn-primary" href="{wa_mid_url}" target="_blank" rel="noopener" data-cta="blog_mid_whatsapp">Falar com A Locução pelo WhatsApp</a>
+            <a class="btn btn-primary" href="{wa_mid_url}" target="_blank" rel="noopener" data-cta="blog_mid_whatsapp">Falar com A Locução pelo WhatsApp em horário comercial</a>
             <a class="btn btn-light" href="{commercial_url}">Conhecer {commercial_focus}</a>
           </div>
         </div>
@@ -214,9 +214,9 @@ def build_article_html(topic, today_str):
           <strong>Atendimento rápido A Locução</strong>
           <p>Solicite a gravação do seu anúncio com entregas rápidas para rádio, TV e redes sociais.</p>
           <ul class="proof-list">
-            <li>Locução Off a partir de R$ 11,90</li>
-            <li>Spot comercial por R$ 29,90</li>
-            <li>Atendimento direto pelo WhatsApp</li>
+            <li>Locução Off a partir de R$ 10,00</li>
+            <li>Spot comercial por R$ 20,00</li>
+            <li>Painel 24h / WhatsApp em horário comercial</li>
           </ul>
         </aside>
       </div>
@@ -225,7 +225,7 @@ def build_article_html(topic, today_str):
     <div class="container article-shell">
       <article class="article">
         <div class="answer-box">
-          <p><strong>Resumo prático:</strong> {excerpt} Para solicitar o áudio da sua empresa com vozes profissionais, entre em contato direto com A Locução pelo WhatsApp.</p>
+          <p><strong>Resumo prático:</strong> {excerpt} Para solicitar o áudio da sua empresa com vozes profissionais, entre em contato direto com A Locução pelo WhatsApp em horário comercial.</p>
         </div>
 
         <nav class="toc" aria-label="Sumário do artigo">
@@ -240,10 +240,10 @@ def build_article_html(topic, today_str):
         {f'<section class="faq" id="perguntas-frequentes" aria-labelledby="faq-title"><h2 id="faq-title">Perguntas frequentes</h2>{faq_html}</section>' if faq_items else ''}
 
         <div class="conversion-box">
-          <h2>Solicitar minha locução pelo WhatsApp</h2>
+          <h2>Pedir pelo Painel 24h ou pelo WhatsApp em horário comercial</h2>
           <p>Fale diretamente com nossa equipe, tire dúvidas sobre vozes humanas e IA, e faça seu pedido com rapidez.</p>
           <div class="conversion-actions">
-            <a class="btn btn-primary" href="{wa_primary_url}" target="_blank" rel="noopener" data-cta="blog_final_whatsapp">Solicitar minha locução pelo WhatsApp</a>
+            <a class="btn btn-primary" href="https://vozes.alocucao.com.br/painel/" data-cta="blog_final_panel">Pedir pelo Painel 24h</a>
             <a class="btn btn-light" href="{commercial_url}">Ver opções de {commercial_focus}</a>
           </div>
         </div>
@@ -253,7 +253,7 @@ def build_article_html(topic, today_str):
           <div>
             <h2>A Locução</h2>
             <p>Produtora de áudio, locução off e spots comerciais com atendimento online para todo o Brasil. Vozes humanas e inteligência artificial.</p>
-            <p><a href="{wa_primary_url}" target="_blank" rel="noopener">Falar com A Locução pelo WhatsApp</a> | <a href="/vozes/">Banco de Vozes Humana</a> | <a href="/vozes-ia/">Catálogo de Vozes IA</a></p>
+            <p><a href="{wa_primary_url}" target="_blank" rel="noopener">Falar com A Locução pelo WhatsApp em horário comercial</a> | <a href="/vozes/">Banco de Vozes Humana</a> | <a href="/vozes-ia/">Catálogo de Vozes IA</a></p>
           </div>
         </div>
       </article>
@@ -261,8 +261,8 @@ def build_article_html(topic, today_str):
       <aside class="sidebar" aria-label="Atalhos e contratação">
         <div class="side-card">
           <h2>Solicite sua gravação</h2>
-          <p>Envie seu roteiro pelo WhatsApp e receba suporte para escolher a voz ideal.</p>
-          <a class="btn btn-primary" href="{wa_primary_url}" target="_blank" rel="noopener" data-cta="blog_sidebar_whatsapp">Falar pelo WhatsApp</a>
+          <p>Envie seu roteiro pelo WhatsApp em horário comercial e receba suporte para escolher a voz ideal.</p>
+          <a class="btn btn-primary" href="{wa_primary_url}" target="_blank" rel="noopener" data-cta="blog_sidebar_whatsapp">Falar pelo WhatsApp em horário comercial</a>
         </div>
         <div class="side-card">
           <h2>Serviços relacionados</h2>
@@ -281,11 +281,11 @@ def build_article_html(topic, today_str):
         <div class="related-grid">
           <a class="related-card" href="/locucao-off/">
             <strong>Locução Off Profissional</strong>
-            <span>Voz seca em alta qualidade por R$ 11,90 por crédito.</span>
+            <span>Voz seca em alta qualidade por R$ 10,00 por crédito.</span>
           </a>
           <a class="related-card" href="/spot-comercial/">
             <strong>Spot Comercial Produzido</strong>
-            <span>Anúncio finalizado com trilha e efeitos por R$ 29,90.</span>
+            <span>Anúncio finalizado com trilha e efeitos por R$ 20,00.</span>
           </a>
           <a class="related-card" href="/vozes/">
             <strong>Ouvir Demonstrações</strong>
@@ -300,15 +300,15 @@ def build_article_html(topic, today_str):
   <!-- site-footer:end -->
 
   <div class="mobile-conversion-bar">
-    <a class="btn btn-primary" style="background-color:#25D366;color:#fff;" href="{wa_primary_url}" target="_blank" rel="noopener" data-cta="blog_mobile_whatsapp">Solicitar minha locução pelo WhatsApp</a>
+    <a class="btn btn-primary" style="background-color:#25D366;color:#fff;" href="{wa_primary_url}" target="_blank" rel="noopener" data-cta="blog_mobile_whatsapp">Pedir pelo Painel 24h ou pelo WhatsApp em horário comercial</a>
   </div>
 
   <script src="/assets/site.js?v=20261014"></script>
-  <a class="panel-help-link" data-panel-support data-cta="whatsapp_flutuante" href="https://wa.me/{PHONE_NUMBER}" target="_blank" rel="noopener" aria-label="Faça seu pedido pelo WhatsApp">
+  <a class="panel-help-link" data-panel-support data-cta="whatsapp_flutuante" href="https://wa.me/{PHONE_NUMBER}" target="_blank" rel="noopener" aria-label="Faça seu pedido pelo WhatsApp em horário comercial">
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M18.403 5.592A9.002 9.002 0 003.111 16.29L1.87 20.83a.6.6 0 00.732.732l4.54-1.241A9.002 9.002 0 0018.403 5.592zM12.004 2.2a9.792 9.792 0 00-8.48 14.691l-1.3 4.757a1.2 1.2 0 001.465 1.465l4.757-1.3A9.794 9.794 0 1012.004 2.2zm4.846 12.191c-.225-.113-1.328-.655-1.534-.73-.205-.075-.355-.113-.505.113-.15.225-.58.73-.711.88-.131.15-.262.169-.487.056a6.126 6.126 0 01-1.802-1.112 6.757 6.757 0 01-1.248-1.554c-.131-.225-.014-.347.098-.459.1-.1.225-.262.338-.394.113-.131.15-.225.225-.375.075-.15.038-.281-.019-.394-.056-.113-.505-1.218-.692-1.668-.182-.438-.367-.378-.505-.386l-.43-.008a.83.83 0 00-.6.281c-.206.225-.787.769-.787 1.875 0 1.106.806 2.175.918 2.325.113.15 1.587 2.423 3.845 3.398.537.232.956.37 1.283.474.54.172 1.03.148 1.418.09.432-.065 1.328-.543 1.516-1.068.188-.525.188-.975.131-1.068-.056-.094-.206-.15-.431-.263z" fill="currentColor"/>
     </svg>
-    <span>Faça seu pedido pelo WhatsApp</span>
+    <span>Faça seu pedido pelo WhatsApp em horário comercial</span>
   </a>
   <script src="/assets/site-layout.js?v=20261002" defer></script>
 </body>

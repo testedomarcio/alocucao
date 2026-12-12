@@ -16,7 +16,13 @@ class Landings(unittest.TestCase):
    with self.subTest(path=str(path.relative_to(ROOT))):
     text=path.read_text()
     retail=re.sub(r'<!-- commercial-packages:start -->.*?<!-- commercial-packages:end -->','',text,flags=re.S)
-    self.assertFalse(bool(re.search(r'R\$\s*(?:10,00|25,00|12,00|11,90|29,90|8,50|19,00|8,90|16,90)',retail)))
+    self.assertFalse(bool(re.search(r'R\$\s*(?:15,00|30,00|25,00|12,00|11,90|29,90|8,50|19,00|8,90|16,90)',retail)))
+    self.assertNotRegex(text,r'"(?:price|lowPrice|highPrice)"\s*:\s*"?(?:12|15|25|30)(?:\.00)?\b')
+    self.assertNotRegex(text,r'R\$\s*(?:12|15|25|30)\b')
+    self.assertNotIn('30 minutos a 4 horas',text)
+    if '<main' in text and 'wa.me/' in text:
+     self.assertIn('08h às 12h',text)
+     self.assertIn('08h às 18h',text)
     self.assertNotIn('data-selected-voices',text)
     self.assertNotIn('/assets/selected-voices.js',text)
  def test_commercial_journey(self):
@@ -25,15 +31,32 @@ class Landings(unittest.TestCase):
     text=(ROOT/route/'index.html').read_text();tags=Page(text).tags
     self.assertEqual(text.count('data-recording-catalog'),1)
     frames=[a for t,a in tags if t=='iframe' and 'data-voice-showcase' in a]
-    self.assertEqual(len(frames),1);self.assertEqual(frames[0]['src'],'https://vozes.alocucao.com.br/embed.php')
-    self.assertEqual(frames[0]['loading'],'lazy');self.assertTrue(frames[0].get('title'))
+    if route=='vozes':
+     self.assertFalse(frames)
+     self.assertNotIn('o botão abre o WhatsApp',text)
+     self.assertNotIn('Ouça e Peça pelo WhatsApp',text)
+     self.assertIn('href="https://painel.alocucao.com.br/vozes"',text)
+     self.assertIn('Ouvir e escolher as vozes no Painel',text)
+    else:
+     self.assertEqual(len(frames),1);self.assertEqual(frames[0]['src'],'https://vozes.alocucao.com.br/embed.php')
+     self.assertEqual(frames[0]['loading'],'lazy');self.assertTrue(frames[0].get('title'))
     self.assertEqual(text.count('class="rp-panel"'),1)
     self.assertEqual(text.count('class="rp-process"'),1)
     self.assertIn(MODEL['REGISTER'],text);self.assertIn(MODEL['LOGIN'],text)
     for cta,host in [('hero_register','vozes.alocucao.com.br'),('hero_whatsapp','wa.me')]:
      action=[a for t,a in tags if a.get('data-cta')==cta]
      if 'commercial-hero' in text or route=='':self.assertEqual(len(action),1);self.assertEqual(urlsplit(action[0]['href']).hostname,host)
-    self.assertNotIn('sábado, das 08h às 12h',text)
+    self.assertIn('sábado, das 08h às 12h',text)
+    self.assertIn('segunda a sexta-feira, das 08h às 18h',text)
+    self.assertNotIn('07h',text)
+    self.assertNotIn('30 minutos a 4 horas',text)
+    self.assertIn(MODEL['PRODUCTION'],text)
+    self.assertIn('WhatsApp em horário comercial',text)
+    if route in ('spot-comercial','locucao-off'):
+     goal='em até 5 minutos' if route=='locucao-off' else 'em até 10 minutos'
+     self.assertIn(goal,re.search('<title>(.*?)</title>',text)[1])
+     self.assertIn(goal,re.search('<p data-delivery-goal>(.*?)</p>',text)[1])
+     self.assertIn(goal,next(a['content'] for t,a in tags if t=='meta' and a.get('name')=='description'))
     self.assertLess(text.index('id="banco-de-vozes"'),text.index('id="painel-gravacao"'))
     if 'id="precos"' in text:self.assertLess(text.index('id="banco-de-vozes"'),text.index('id="precos"'))
  def test_integrity_and_schema(self):
@@ -50,7 +73,7 @@ class Landings(unittest.TestCase):
       if local.startswith('/assets/'):self.assertTrue((ROOT/local.lstrip('/')).is_file(),src)
     def visit(o):
      if isinstance(o,dict):
-      if o.get('@type')=='Offer':self.assertIn(str(o.get('price')),{'15.00','30.00'})
+      if o.get('@type')=='Offer':self.assertIn(str(o.get('price')),{'10.00','20.00'})
       for v in o.values():visit(v)
      elif isinstance(o,list):
       for v in o:visit(v)
@@ -62,13 +85,13 @@ class Landings(unittest.TestCase):
    self.assertEqual(text.count('data-credit-packages'),1,route)
    chosen=policy['PLANS'] if route in policy['GENERAL'] or route.startswith('produtora-de-audio-') else [policy['PLANS'][0] if route in policy['OFF_ROUTES'] else policy['PLANS'][1]]
    cards=re.findall(r'<article class="cp-card.*?</article>',text,re.S)
-   self.assertEqual(len(cards),len(chosen)*4,route)
-   for key,name,retail,plans in chosen:
-    for qty,unit in plans:
-     card=next(c for c in cards if f'data-package="{key}-{qty}"' in c)
-     self.assertIn(f'R$ {unit},00',card);self.assertIn(f'Total: <strong>R$ {qty*unit},00</strong>',card)
-     href=next(a['href'] for t,a in Page(card).tags if t=='a')
-     self.assertEqual(urlsplit(href).hostname,'vozes.alocucao.com.br' if qty==1 else 'wa.me')
+   self.assertEqual(len(cards),len(chosen),route)
+   self.assertIn(policy['PACKAGES'],text)
+   self.assertNotIn('Economize R$',text)
+   for key,name,price in chosen:
+    card=next(c for c in cards if f'data-package="{key}-1"' in c)
+    self.assertIn(f'R$ {price},00',card)
+    self.assertEqual(next(a['href'] for t,a in Page(card).tags if t=='a'),MODEL['LOGIN'])
    hero=[a for t,a in tags if a.get('data-cta')=='hero_register']
    self.assertEqual(len(hero),1,route);self.assertIn('rp-primary',hero[0]['class'])
  def test_repeatable_and_samples_preserved(self):

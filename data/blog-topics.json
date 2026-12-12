@@ -21,7 +21,7 @@
       },
       {
         "h2": "Locução Off ou Spot Produzido com Trilha?",
-        "content": "<p>Dependendo da equipe de mídia da sua igreja, existem duas formas de solicitar a gravação:</p><ul><li><strong><a href=\"https://alocucao.com.br/locucao-off/\">Locução Off</a>:</strong> Se a igreja já possui um editor de áudio ou vídeo, você pode solicitar apenas a gravação da voz seca (off comercial). O valor avulso é de R$ 11,90 por crédito de até 40 segundos.</li><li><strong><a href=\"https://alocucao.com.br/spot-comercial/\">Spot Comercial / Produção Completa</a>:</strong> Para receber o áudio finalizado com trilha suave e efeitos adequados, solicite a produção completa por R$ 29,90 por crédito. Você recebe o spot pronto e também a voz separada.</li></ul>"
+        "content": "<p>Dependendo da equipe de mídia da sua igreja, existem duas formas de solicitar a gravação:</p><ul><li><strong><a href=\"https://alocucao.com.br/locucao-off/\">Locução Off</a>:</strong> Se a igreja já possui um editor de áudio ou vídeo, você pode solicitar apenas a gravação da voz seca (off comercial). O valor avulso é de R$ 10,00 por crédito de até 40 segundos.</li><li><strong><a href=\"https://alocucao.com.br/spot-comercial/\">Spot Comercial / Produção Completa</a>:</strong> Para receber o áudio finalizado com trilha suave e efeitos adequados, solicite a produção completa por R$ 20,00 por crédito. Você recebe o spot pronto e também a voz separada.</li></ul>"
       },
       {
         "h2": "Dicas para divulgar o evento no carro de som e nas redes",
@@ -35,7 +35,7 @@
       },
       {
         "question": "Como contratar a gravação para minha igreja?",
-        "answer": "Você pode escolher a voz em nosso banco de vozes ou solicitar ajuda pelo WhatsApp. Em poucas horas seu áudio estará gravado e pronto para veiculação."
+        "answer": "Você pode escolher a voz em nosso banco de vozes ou solicitar ajuda pelo WhatsApp em horário comercial. O Painel de Gravação recebe pedidos 24h."
       }
     ],
     "published_at": "2026-10-21"
@@ -113,7 +113,7 @@
       },
       {
         "question": "Quanto custa gravar uma vinheta?",
-        "answer": "Na A Locução, a locução off avulsa por fração de até 40 segundos custa R$ 11,90, permitindo gravar vinhetas curtas na mesma fração."
+        "answer": "Na A Locução, a locução off avulsa por fração de até 40 segundos custa R$ 10,00, permitindo gravar vinhetas curtas na mesma fração."
       }
     ],
     "published_at": "2026-10-23"
@@ -154,7 +154,7 @@
       },
       {
         "question": "Quanto custa um áudio com voz IA na A Locução?",
-        "answer": "A locução off com voz IA custa R$ 8,50 por fração de até 40 segundos, enquanto o spot produzido com voz IA custa R$ 19,00."
+        "answer": "A locução off com voz IA custa R$ 10,00 por fração de até 40 segundos, enquanto o spot produzido com voz IA custa R$ 20,00."
       }
     ],
     "published_at": "2026-10-26"
@@ -191,7 +191,7 @@
       },
       {
         "question": "Posso contratar pacote mensal para trocas diárias de ofertas?",
-        "answer": "Sim, você pode utilizar créditos avulsos ou consultar opções diretamente com nossa equipe no WhatsApp."
+        "answer": "Sim, você pode utilizar créditos avulsos ou consultar opções diretamente com nossa equipe no WhatsApp em horário comercial."
       }
     ]
   },
@@ -223,7 +223,7 @@
     "faq": [
       {
         "question": "Posso solicitar amostra de teste com meu texto?",
-        "answer": "Você pode ouvir o portfólio completo do locutor no site ou tirar dúvidas sobre a adequação do tom com nosso atendimento no WhatsApp."
+        "answer": "Você pode ouvir o portfólio completo do locutor no site ou tirar dúvidas sobre a adequação do tom com nosso atendimento no WhatsApp em horário comercial."
       },
       {
         "question": "Se o locutor escolhido não estiver disponível, o que acontece?",
