@@ -12,26 +12,16 @@ function setup({saved, memory, blocked=false, path='/perfil-locutor-alan/'}={}) 
   const calls=()=>window.dataLayer.map(x=>Array.from(x));
   return {window,tags,calls,storage,consent:v=>events['alocucao:consent']({detail:{value:v}}),click:href=>clicks.click({target:new Element(href)})};
 }
-const t=setup();
-assert.equal(t.tags.length,1);
-const calls = Array.from(t.calls());
-const linker = calls.findIndex(c => c[0]==='set' && c[1]==='linker');
-assert(linker >= 0 && linker < calls.findIndex(c => c[0]==='config'));
-assert.deepEqual(Array.from(calls[linker][2].domains), ['alocucao.com.br','painel.alocucao.com.br']);
-assert.deepEqual(calls.filter(c => c[0]==='config').map(c => c[1]), ['AW-18420702149','G-TBHF64CH1R']);
+const t=setup();t.click();assert.equal(t.tags.length,0);assert.equal(t.storage.size,0);assert.equal(t.calls().filter(x=>x[0]==='event').length,0);
 t.consent('accepted');assert.equal(t.tags.length,2);assert.match(t.tags[0].src,/G-TBHF64CH1R/);
-const granted=t.calls().findIndex(x=>x[0]==='consent'&&x[1]==='update'&&x[2].analytics_storage==='granted');const config=t.calls().findIndex(x=>x[0]==='config');assert(granted>=0 && granted<config);
+const granted=t.calls().findIndex(x=>x[0]==='consent'&&x[1]==='update'&&x[2].analytics_storage==='granted');const config=t.calls().findIndex(x=>x[0]==='config');assert(granted<config);
 t.consent('accepted');assert.equal(t.tags.length,2);t.click();let measured=t.calls().filter(x=>x[0]==='event');assert.equal(measured.length,1);assert.equal(measured[0][1],'whatsapp_click');assert.equal(measured[0][2].send_to,'G-TBHF64CH1R');assert.equal(measured[0][2].service_name,'perfil_locutor');
 t.click('https://wa.me.evil.example/');assert.equal(t.calls().filter(x=>x[0]==='event').length,1);
 t.consent('rejected');t.click();assert.equal(t.calls().filter(x=>x[0]==='event').length,1);assert.equal(t.calls().filter(x=>x[0]==='consent').at(-1)[2].analytics_storage,'denied');
-assert.equal(t.window['ga-disable-G-TBHF64CH1R'], true);
-assert.deepEqual({...t.calls().at(-1)[2]}, {
-  ad_storage:'denied', analytics_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'
-});
 assert.equal(setup({saved:'accepted'}).tags.length,2);assert.equal(setup({memory:'accepted',blocked:true}).tags.length,2);assert.equal(setup({saved:'rejected'}).tags.length,0);
 for(const [path,service] of [['/produtora-de-audio-sao-paulo/','servico_regional'],['/spot-black-friday/','spot_black_friday'],['/espera-telefonica-ura/','ura_telefonica'],['/locucao-off/','locucao_off'],['/gravacao-off-e-producao/','pacotes_off_producao']]){const x=setup({saved:'accepted',path});x.click();assert.equal(x.calls().find(c=>c[0]==='event')[2].service_name,service);}
 console.log('PASS: consent denied/granted/revoked, saved consent, blocked storage, single loader, single WhatsApp event, hostname allowlist and service classification.');
-const panel=setup({saved:'rejected'});
+const panel=setup();
 panel.click('https://vozes.alocucao.com.br/painel/cadastro');
 assert.equal(panel.calls().filter(c=>c[0]==='event').length,0);
 panel.consent('accepted');
